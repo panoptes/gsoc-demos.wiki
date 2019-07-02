@@ -6,4 +6,4 @@ For every tutorial/demo/simulation that you may find in [projectpanoptes.org/gso
 
 #### Index:
 
-1. [[Introduction to exoplanets|index.html]]
+1. [[Introduction to exoplanets|Introduction-to-Exoplanets]]
