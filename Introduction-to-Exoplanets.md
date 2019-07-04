@@ -22,4 +22,19 @@ The "Introduction to Exoplanets" page is designed to give a brief idea about wha
 
 As soon as all the frames are loaded, the _play_ button turns green. On click, it changes to a _pause_ button. Resume functionality is supported. On finish, the animation stops and can be restarted from the beginning by the _play_ button again.
 
-### Component-wise analysis: 
+### Page Components: 
+
+### JS Functions:
+* ```resampleAllCanvas()```
+* ```fade()```
+* ```textDraw(canvasId,canvasContext,canvasText,fontStyle="sans-serif")```
+* ```nextImage()```
+* ```play()```
+* ```pause()```
+* ```setAnimationSpeedFactor(speed)```
+* ```customRequestFullScreen()```
+* ```toggleFullScreen()```
+* ```hideControls()``` not hoisted
+* ```customExitFullScreen()```
+* ```onFullScreenChange()``` not hoisted
+
