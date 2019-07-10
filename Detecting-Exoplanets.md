@@ -23,3 +23,33 @@ The "Detecting Exoplanets" page is designed to give a brief idea about the trans
 A point is animated on the Transit Light Curve as the exoplanet revolves around its star, displaying the relative brightness perceived by an observer on Earth.
 
 ### Component-wise analysis: 
+### JS Components:
+* ```updateAnimationParameters(r_star = starRadius, relative_planet = planetRelativeRadius, orbital_radius = orbitalRadius, inclination_angle = inclination)```<br>
+* ```createSlider(slider, start, min, max, sliderLabelId) ```<br>
+* ```updateSlider(slider, min, max) ```<br>
+* ```dimensionsFromString(str) ```<br>
+* ```customRequestFullScreen() ```<br>
+* ```toggleFullScreen()```<br>
+* ```hideControls()```<br>
+* ```customExitFullScreen()```<br>
+* ```onFullScreenChange()```<br>
+* ```generateRandomStarField() ```<br>
+* ```drawStarField(ctx,width,height,zoom,starfield)```<br>
+* ```drawSemiOrbit(ctx, cx, cy, radius, inclination, direction)```<br>
+* ```drawStar(ctx, cx, cy, radius)```<br>
+* ```drawPlanet(ctx, cx, cy, angularPosition, radius, orbitalRadius)```<br>
+* ```zoomSequence()```<br>
+* ```drawStarSystem(starRadius, orbitalRadius, inclination, angularPosition,zoom = 1)```<br>
+* ```calcTransitParameters(r_star, r_planet, orbitalRadius, inclination)```<br>
+* ```drawTransitCurve(canvasId, transitParameters)```<br>
+* ```resizeCanvas(canvasId)```<br>
+* ```mapToCanvas(canvasXRange, canvasYRange, dataAxisXMin, dataAxisYMin, dataPointX, dataPointY, dataAxisXMax, dataAxisYMax)```<br>
+* ```drawSystemAndCurve()```<br>
+* ```play()```<br>
+* ```pause()```<br>
+* ```cacheSystemParameters()```<br>
+* ```resetSystemParameters()```<br>
+* ```setKioskMode()```<br>
+* ```setAnimationMode()```<br>
+* ```setSandboxMode()```<br>
+* ```nextSequence()``` <br>
