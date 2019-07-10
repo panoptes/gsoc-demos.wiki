@@ -25,11 +25,17 @@ A point is animated on the Transit Light Curve as the exoplanet revolves around 
 ### Component-wise analysis: 
 ### JS Components:
 * ```updateAnimationParameters(r_star = starRadius, relative_planet = planetRelativeRadius, orbital_radius = orbitalRadius, inclination_angle = inclination)```<br>
+This function updates the global parameters of the star system and also sets the update flag to signal to the drawSystemAndCurve() function to update the transit curve on the canvas.
 * ```createSlider(slider, start, min, max, sliderLabelId) ```<br>
+This function calls the noUiSlider.create() function with the minimum,maximum and start values specified as *min*,*max* and *start* input parameters. The *slider* parameter is the element returned by document.getElementById() that has to behave as the slider and the sliderLabelId is the id of the slider label element.
 * ```updateSlider(slider, min, max) ```<br>
+This function calls the slider.noUiSlider.updateOptions() function to update the minimum and maximum values of the slider as specified by *min* and *max* input parameters. It is always ensured that the maximum is atleast one unit larger than minimum. If after changing the minimum and maximum, the current value of the slider is NaN, it is set to the minimum value otherwise it is set to the maximum of the current and the minimum value.
 * ```dimensionsFromString(str) ```<br>
+This is a helper function that takes a string of the form "326.47px" and returns a number 326.47 . This is used for JQuery methods that return string values for dimensions of DOM elements.
 * ```customRequestFullScreen() ```<br>
+Includes a browser shim that makes the requestFullScreen() call uniform across browsers and calls requestFullScreen on the *animationContainer* which is the parent of the two canvas elements. It also locks the screen orientation in landscape mode and calls toggleFullScreen().
 * ```toggleFullScreen()```<br>
+This function adds the fullscreen class to the animationContainer as well as its children. 
 * ```hideControls()```<br>
 * ```customExitFullScreen()```<br>
 * ```onFullScreenChange()```<br>
