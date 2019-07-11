@@ -67,14 +67,27 @@ This function takes the star system parameters i.e star-radius *r_star*, planet 
 | relativeBrightness | Number Array | Array of values each describing the relative brightness as distance varies                                         |
 | transitDepth       | Number       | The minimum of the relative brightness.                                                                            |
 * ```drawTransitCurve(canvasId, transitParameters)```<br>
+Draws the transit curve onto the canvas element with id *canvasId*. The parameters of the transit curve are passed as the *transitParamters* object which is the same as the return type of calcTransitParameters().
 * ```resizeCanvas(canvasId)```<br>
+Sets the height and width attributes of the canvas element with id *canvasId* to equal its css height and width in px.
 * ```mapToCanvas(canvasXRange, canvasYRange, dataAxisXMin, dataAxisYMin, dataPointX, dataPointY, dataAxisXMax, dataAxisYMax)```<br>
+This is in essence range conversion or scale conversion i.e data in one scale is being converted to another. Here it is from data scale to the scale of the canvas dimensions.
 * ```drawSystemAndCurve()```<br>
+This is another animation function that is called recursively by requestAnimationFrame(). It draws the star system and its corresponding transit curve to the relevant canvas elements. It also redraws the transit curve on change in canvas size or incase of parameter update, redraws the whole star system as well as the transit curve.
 * ```play()```<br>
+Resizes the canvas drawing area before beginning the animation. Checks to see if the animation has been paused (using the *cachedCurrent* variable). If found, continues from the most recent frame. Otherwise starts from the beginning.
 * ```pause()```<br>
-* ```cacheSystemParameters()```<br>
+Upon being called, this function sets the value of *current* to frames.length+1 so that the nextImage() function stops the animation. It also saves the value of the *current* variable before pausing to *cachedCurrent*.
+* ```cacheSystemParameters(r_star=true,r_planet=true,orbital_radius=true,inclination_angle=true)```<br>
+Pass true for the parameter to cache it. In essence, stores the current value of the global system parameters inorder to reset them when resuming animation after user has played around with it in the sandboxed mode.
 * ```resetSystemParameters()```<br>
+Resets the global system parameters from *cachedSystemParameters*.
 * ```setKioskMode()```<br>
+Sets the animation to kiosk mode. i.e The animation is set to loop indefinitely and made fullscreen.
 * ```setAnimationMode()```<br>
+Sets the animation to classic animation mode i.e no looping. Fullscreen choice left to user.
 * ```setSandboxMode()```<br>
+Sets the animation to sandbox mode i.e only animate star system with default parameter. Provides sliders to change global parameters that also update the animation correspondingly.
 * ```nextSequence()``` <br>
+if animation sequence is starting from the first frame, cancel all previous animations if any. If resuming, cancel star-system animation so as to not get in the way of any other animation. If pausing, then cancel the global animation (i.e frame to frame change with differing star system parameters and subtitles) but keep the star system animation playing.
+Also if the animation is in the last frame and in kiosk mode (loop) then restart animation by cancelling all animations and calling play()
