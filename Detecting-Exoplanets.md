@@ -35,16 +35,25 @@ This is a helper function that takes a string of the form "326.47px" and returns
 * ```customRequestFullScreen() ```<br>
 Includes a browser shim that makes the requestFullScreen() call uniform across browsers and calls requestFullScreen on the *animationContainer* which is the parent of the two canvas elements. It also locks the screen orientation in landscape mode and calls toggleFullScreen().
 * ```toggleFullScreen()```<br>
-This function adds the fullscreen class to the animationContainer as well as its children. 
+This function adds the fullscreen class to the animationContainer as well as its children. It also calls the hideControls() function to start the timer for hiding the controls
 * ```hideControls()```<br>
+When called, resets a timer to 0. Waits for one second and calls the JQuery fadeOut() method on the *animationControls* div to hide it.
 * ```customExitFullScreen()```<br>
+When called, removes the fullscreen class from the elements in fullscreen view, unlocks the screen orientation and changes the animationControls display back to inline-flex and removes event listeners added to hide *animationControls*
 * ```onFullScreenChange()```<br>
+This function is called when the browser detects a change in the fullscreen status i.e from no fullscreen to fullscreen or vice-versa. It checks if the page was already in fullscreen and undos the fullscreen class from the elements if so and exits fullscreen.
 * ```generateRandomStarField() ```<br>
+Creates and returns an array of 1000 random starfield parameters objects. These are used to create the starfield animation background while zooming in to the starsystem.
 * ```drawStarField(ctx,width,height,zoom,starfield)```<br>
+Draws the input starfield to the canvas context specified as *ctx* with the corresponding width,height and zoom levels.
 * ```drawSemiOrbit(ctx, cx, cy, radius, inclination, direction)```<br>
+This function draws a semi-elliptical curve onto the canvas context *ctx*. Here, *cx,cy,radius* refer to the center x and y coordinates and the radius of the curve. *inclination*[degrees] is the orbit inclination as viewed from the Earth.*direction*[1,0] specifies whether the curve should be drawn clockwise or anticlockwise.
 * ```drawStar(ctx, cx, cy, radius)```<br>
+This function creates the radial gradient for the star colour and draws the star with center (cx,cy) and radius onto the canvas context *ctx*.
 * ```drawPlanet(ctx, cx, cy, angularPosition, radius, orbitalRadius)```<br>
+This function draws a planet onto the canvas context *ctx* with (cx,cy) as the center of the orbit of radius *orbitalRadius* with *radius* being the planet radius. The *angularPosition* [0:360] specifies the point on the orbit the planet is to be drawn. With 0 deg being the left most point on the orbit and 180 being the right most point.
 * ```zoomSequence()```<br>
+
 * ```drawStarSystem(starRadius, orbitalRadius, inclination, angularPosition,zoom = 1)```<br>
 * ```calcTransitParameters(r_star, r_planet, orbitalRadius, inclination)```<br>
 * ```drawTransitCurve(canvasId, transitParameters)```<br>
