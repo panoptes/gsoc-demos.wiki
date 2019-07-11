@@ -53,9 +53,19 @@ This function creates the radial gradient for the star colour and draws the star
 * ```drawPlanet(ctx, cx, cy, angularPosition, radius, orbitalRadius)```<br>
 This function draws a planet onto the canvas context *ctx* with (cx,cy) as the center of the orbit of radius *orbitalRadius* with *radius* being the planet radius. The *angularPosition* [0:360] specifies the point on the orbit the planet is to be drawn. With 0 deg being the left most point on the orbit and 180 being the right most point.
 * ```zoomSequence()```<br>
-
+This function creates the zoom-into animation on the canvas. It is recursively called by requestAnimationFrame() and during each call, the zoom level increases. So rapid successive drawing at increasing zoom levels gives the effect of zooming into the star system.
 * ```drawStarSystem(starRadius, orbitalRadius, inclination, angularPosition,zoom = 1)```<br>
+This function abstracts away the drawing of the star system on the canvas. Calling this results in a star system being drawn on the canvas with the parameters *starRadius,orbitalRadius,inclination* with the planet at a point on the orbit given by *angularPosition* and the whole system at a zoom level specified by *zoom*
 * ```calcTransitParameters(r_star, r_planet, orbitalRadius, inclination)```<br>
+This function takes the star system parameters i.e star-radius *r_star*, planet radius *r_planet* , orbital radius *orbitalRadius* and inclination with respect to Earth *inclination*. It returns an object containing the following information about the transit curve:
+
+| Attribute          | Type         | Description                                                                                                        |   
+|--------------------|--------------|--------------------------------------------------------------------------------------------------------------------|
+| z                  | Number       | The last distance value normalized by star radius. i.e d[d.length-1] where d is array of distances.[To be Removed] |
+| p                  | Number       | Normalized planet radius. i.e r_planet/r_star                                                                     |
+| distances          | Number Array | Array of Numbers each describing the distance of the exoplanet from its parent star                                |
+| relativeBrightness | Number Array | Array of values each describing the relative brightness as distance varies                                         |
+| transitDepth       | Number       | The minimum of the relative brightness.                                                                            |
 * ```drawTransitCurve(canvasId, transitParameters)```<br>
 * ```resizeCanvas(canvasId)```<br>
 * ```mapToCanvas(canvasXRange, canvasYRange, dataAxisXMin, dataAxisYMin, dataPointX, dataPointY, dataAxisXMax, dataAxisYMax)```<br>
