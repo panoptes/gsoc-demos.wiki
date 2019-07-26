@@ -8,3 +8,4 @@ For every tutorial/demo/simulation that you may find in [projectpanoptes.org/gso
 
 1. [[Introduction to exoplanets|Introduction-to-Exoplanets]]
 2. [[Detecting Exoplanets|Detecting-Exoplanets]]
+3. [[Test Your Understanding|Test-Your-Understanding]]
